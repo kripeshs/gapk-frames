@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Film | GAPK FRAMES</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body class="film-page">
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <nav class="container nav-inner">
+      <a href="{% url 'home' %}" class="logo">
+        <span class="logo-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+            <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+            <path d="M20 16v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <polygon points="10 9 15 12 10 15 10 9" fill="#ffffff" stroke="none"/>
+          </svg>
+        </span>
+        <span class="logo-text">
+          <span class="logo-main"><span class="logo-ga">GA</span><span class="logo-pk">PK</span></span>
+          <span class="logo-sub">Frames</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}">HOME</a></li>
+        <li><a href="{% url 'about' %}">ABOUT</a></li>
+        <li><a href="{% url 'film' %}" class="active">FILM</a></li>
+        <li><a href="{% url 'story' %}">ARTICLES</a></li>
+        <li><a href="{% url 'about' %}#contact">STORE</a></li>
+        <li><a href="{% url 'about' %}#contact">CONTACT</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#Cart" class="nav-pill nav-cart">
+          <span aria-hidden="true">&#128722;</span> CART
+        </a>
+        <a href="#Producer Portal" class="nav-pill nav-portal">
+          <span aria-hidden="true">&#128274;</span> PRODUCER PORTAL
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero halftone-indigo">
+      <div class="container hero-box comic-card">
+        <span class="sticker-label sticker-teal">SCREEN &amp; MOTION</span>
+        <h1>GAPK Frames Film</h1>
+        <p class="hero-subtitle">Adapting original comic panels into live-action storytelling and proof-of-concept cinema.</p>
+        <p class="handwritten-note">From ink on the page to frames on the screen!</p>
+        <div class="filmstrip" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED FILM / PROOF OF CONCEPT -->
+    <section class="story" id="featured-film">
+      <div class="container">
+        <div class="comic-card">
+          <span class="sticker-label">FEATURED PROJECT</span>
+          <h2>Live-Action Proof of Concept</h2>
+          <p>Our screen division translates the characters, tone, and world-building of GAPK Comics into live-action short film concepts. Each project is designed to showcase how our comic stories work in motion while serving as a creative foundation for larger screen productions.</p>
+          <p class="handwritten-note">Four creators taking original comic worlds into live action.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE TO SCREEN APPROACH -->
+    <section class="values halftone-bg-pink" id="process">
+      <div class="container">
+        <div class="comic-card">
+          <span class="sticker-label sticker-pink">HOW WE ADAPT</span>
+          <h2>From Comic Panel to Screen</h2>
+          <p>Because our comics are built with strong visual pacing, expressive character moments, and clear narrative stakes, transitioning into film feels like a natural next frame rather than a separate world:</p>
+          <ul class="project-list">
+            <li><strong>Storyboards &amp; Framing:</strong> Comic panels guide camera blocking, shot composition, and visual rhythm.</li>
+            <li><strong>Character &amp; World Bible:</strong> Established backstories, visual motifs, and tone keep the screen adaptation faithful.</li>
+            <li><strong>Producer Ready:</strong> Concept treatments, visual references, and pitch materials support future collaborations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-watermark" aria-hidden="true">GAPK FRAMES</div>
+
+    <div class="container footer-content">
+      <!-- Top row: Logo + Social Icons -->
+      <div class="footer-top">
+        <a href="{% url 'home' %}" class="logo">
+          <span class="logo-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
+              <path d="M20 16v2a2 2 0 0 1-2 2h-2"/>
+              <path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
+              <polygon points="10 9 15 12 10 15 10 9" fill="#ffffff" stroke="none"/>
+            </svg>
+          </span>
+          <span class="logo-text">
+            <span class="logo-main"><span class="logo-ga">GA</span><span class="logo-pk">PK</span></span>
+            <span class="logo-sub">Frames</span>
+          </span>
+        </a>
+
+        <div class="footer-socials" aria-label="Social media links">
+          <a href="#youtube" class="social-circle" aria-label="YouTube">&#9654;</a>
+          <a href="#instagram" class="social-circle" aria-label="Instagram">&#9678;</a>
+          <a href="#facebook" class="social-circle" aria-label="Facebook">f</a>
+          <a href="#x" class="social-circle" aria-label="X">&#120143;</a>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <!-- 4 Columns -->
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 class="footer-heading">ABOUT</h3>
+          <p class="footer-about-text">A creative platform for comics, films, visual art and storytelling &mdash; made by the four members of the GAPK group.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">EXPLORE</h3>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'film' %}">Film</a></li>
+            <li><a href="{% url 'story' %}">Articles</a></li>
+            <li><a href="{% url 'about' %}#contact">Store</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">FOR PRODUCERS</h3>
+          <ul class="footer-links">
+            <li><a href="#Producer Portal">Producer Portal</a></li>
+            <li><a href="#Producer Portal">Request access</a></li>
+            <li><a href="#Producer Portal">Producer login</a></li>
+            <li><a href="{% url 'about' %}#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="footer-heading">CONTACT</h3>
+          <ul class="footer-contact-list">
+            <li><span aria-hidden="true">&#9993;</span> comics@gapk.com.au</li>
+            <li><span aria-hidden="true">&#128205;</span> Sydney, Australia</li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 GAPK Frames. All Frames Reserved.</p>
+        <p class="footer-credit">Made by G &middot; A &middot; P &middot; K</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
