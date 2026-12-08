@@ -1,0 +1,200 @@
+/* GAPK Frames — shared styles for About, Story, Vision, Awards, Film and the two detail pages.
+   Built on the variables in css/style.css. */
+
+/* ---------- comic card, stickers, note, pill variants ---------- */
+.comic-card{ background:var(--paper); border:3px solid var(--ink); border-radius:16px; padding:36px; box-shadow:7px 7px 0 var(--ink),12px 12px 0 var(--ink); }
+.comic-card p{ max-width:none; }
+.sticker-label{ display:inline-block; font-family:var(--comic); font-size:1.15rem; letter-spacing:.08em; background:var(--gold); color:var(--ink); border:3px solid var(--ink); border-radius:8px; padding:3px 12px 1px; margin-bottom:14px; transform:rotate(-2deg); box-shadow:3px 3px 0 var(--ink); }
+.sticker-teal{ background:var(--teal); transform:rotate(2deg); }
+.sticker-pink{ background:var(--ink); color:var(--light); transform:rotate(-1.5deg); }
+.handwritten-note{ font-family:var(--script); font-size:1.7rem; font-weight:700; line-height:1.2; color:var(--ink); margin:12px 0 0; }
+.pill.teal{ background:var(--teal); }
+.pill.gold{ background:var(--gold); }
+.pill.teal:hover,.pill.gold:hover{ background:var(--paper); }
+
+/* ---------- divider ---------- */
+.divider{ display:flex; align-items:center; gap:16px; width:min(1200px,calc(100% - 48px)); margin:6px auto; }
+.divider span{ flex:1; height:4px; background:var(--ink); border-radius:2px; }
+.divider svg{ width:30px; height:30px; flex-shrink:0; }
+
+/* ---------- about page ---------- */
+section.about-block{ padding:26px 0; }
+.about-hero{ position:relative; min-height:460px; display:flex; align-items:center; justify-content:center; padding:32px; overflow:hidden; text-align:center; background-size:cover; background-position:center; background-repeat:no-repeat; }
+.about-hero-inner{ max-width:680px; position:relative; z-index:2; }
+.about-hero h1{ font-family:var(--comic); font-weight:400; letter-spacing:.03em; line-height:.95; font-size:clamp(2.6rem,7vw,4.6rem); color:var(--gold); -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; text-shadow:5px 5px 0 var(--ink); margin:8px 0 14px; }
+.about-hero-sub{ color:#fffaf0; font-weight:700; font-size:1.2rem; margin:0 auto 6px; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+.about-hero-note{ font-family:var(--script); font-size:1.8rem; font-weight:700; color:var(--gold); margin:0 auto; text-shadow:0 2px 10px rgba(0,0,0,.85); }
+.about-card-row{ display:flex; align-items:center; justify-content:space-between; gap:28px; }
+.about-card-text{ flex:1; min-width:0; }
+.about-card-text .pill{ margin-top:18px; }
+.about-card-media{ flex:0 0 290px; max-width:290px; }
+.about-card-img{ width:100%; height:395px; object-fit:cover; border-radius:12px; border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); display:block; }
+@media (max-width:768px){
+  .about-card-row{ flex-direction:column; align-items:stretch; }
+  .about-card-media{ flex:none; max-width:100%; }
+  .comic-card{ padding:24px; box-shadow:5px 5px 0 var(--ink),9px 9px 0 var(--pink); }
+}
+
+/* ---------- article pages (story, vision, awards) ---------- */
+section.article-main{ padding:28px 0 64px; }
+.back-link{ display:inline-block; font-weight:800; text-transform:uppercase; letter-spacing:.2em; font-size:.74rem; text-decoration:none; color:var(--ink); border-bottom:3px solid var(--sun); margin-bottom:18px; }
+.back-link:hover{ color:var(--pink); }
+.article-meta{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; font-size:.95rem; font-weight:700; color:var(--muted-2); margin-bottom:12px; }
+.article-meta .sticker-label{ margin-bottom:0; }
+.article-title{ font-family:var(--comic); font-weight:400; letter-spacing:.03em; line-height:1; font-size:clamp(2.4rem,5.2vw,4.2rem); color:var(--ink); text-shadow:3px 3px 0 var(--gold); margin:0 0 10px; }
+.article-subtitle{ font-size:1.15rem; color:var(--muted); max-width:70ch; margin-bottom:16px; }
+.article-author{ display:flex; align-items:center; gap:10px; font-size:.95rem; font-weight:700; margin-bottom:18px; }
+.author-avatar{ width:30px; height:30px; border-radius:50%; background:var(--ink); color:var(--gold); font-family:var(--comic); font-size:1.1rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.article-rule{ border:0; border-top:3px dashed var(--ink); margin:0 0 34px; }
+.article-layout{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr); gap:40px; align-items:start; }
+.article-chapters{ display:flex; flex-direction:column; gap:26px; }
+.chapter-block{ padding:0; }
+.chapter-block h2{ font-size:clamp(1.7rem,3vw,2.2rem); margin-bottom:8px; }
+.chapter-block p{ font-size:1.05rem; }
+.project-list{ display:flex; flex-direction:column; gap:12px; margin:6px 0 0; padding:0; list-style:none; }
+.project-list li{ position:relative; padding-left:26px; color:var(--muted); line-height:1.6; }
+.project-list li::before{ content:""; position:absolute; left:0; top:.55em; width:12px; height:12px; background:var(--sun); border:2px solid var(--ink); border-radius:3px; transform:rotate(45deg); }
+.project-list strong{ color:var(--ink); }
+.article-aside{ position:sticky; top:calc(var(--head-h) + 24px); }
+.aside-card{ padding:22px; text-align:center; }
+.aside-artwork-placeholder{ margin:14px 0; min-height:230px; border-radius:12px; border:3px solid var(--ink); background:linear-gradient(145deg,var(--sun) 0%,var(--gold) 55%,#ff6fa5 100%); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:20px; }
+.aside-artwork-placeholder span{ font-family:var(--comic); font-size:2.4rem; letter-spacing:2px; line-height:1; }
+.aside-artwork-placeholder small{ font-family:var(--script); font-size:1.5rem; font-weight:700; }
+.aside-artwork-img{ width:100%; height:250px; object-fit:cover; border-radius:12px; border:3px solid var(--ink); margin:14px 0; }
+.aside-caption{ font-size:.95rem; font-weight:700; color:var(--ink); margin:0 auto 14px; }
+.aside-timeline{ text-align:left; border-top:2px dashed rgba(27,18,71,.25); padding:12px 0 0; margin:0; display:flex; flex-direction:column; gap:8px; font-size:.95rem; list-style:none; }
+.aside-timeline li{ display:flex; gap:10px; align-items:baseline; color:var(--muted); }
+.aside-year{ font-family:var(--comic); font-size:1.1rem; letter-spacing:.05em; color:var(--pink); flex-shrink:0; }
+@media (max-width:860px){
+  .article-layout{ grid-template-columns:1fr; }
+  .article-aside{ position:static; }
+}
+
+/* ---------- story page: chapters 1-2 beside the picture, chapters 3+ full width underneath ---------- */
+.story-page .article-layout{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr); grid-template-rows:auto 1fr; gap:26px 40px; align-items:start; }
+.story-page .article-chapters{ display:contents; }
+.story-page .chapter-block{ grid-column:1; }
+.story-page .chapter-block:nth-child(n+3){ grid-column:1 / -1; }
+.story-page .chapter-block p{ max-width:none !important; }
+.story-page .article-aside{ grid-column:2; grid-row:1 / span 2; position:static; }
+.article-more{ display:flex; flex-direction:column; gap:26px; margin-top:26px; }
+.article-more .chapter-block p{ max-width:none; }
+@media (max-width:860px){
+  .story-page .article-layout{ grid-template-columns:1fr; grid-template-rows:auto; }
+  .story-page .chapter-block,
+  .story-page .article-aside{ grid-column:1; grid-row:auto; }
+}
+
+/* ---------- film page ---------- */
+section.film-main{ padding:32px 0 64px; }
+.film-hero{ text-align:center; padding:0 0 40px; border-bottom:3px dashed var(--ink); }
+.teaser-card{ position:relative; max-width:960px; margin:0 auto 24px; aspect-ratio:16/9; border-radius:14px; border:var(--line) solid var(--ink); box-shadow:9px 9px 0 var(--ink); overflow:hidden; background:radial-gradient(circle at 75% 25%,rgba(168,38,130,.55),rgba(12,18,41,.92)); }
+.teaser-video-player{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:none; background:#0d0824; }
+.teaser-card.is-playing .teaser-video-player{ display:block; }
+.teaser-poster-overlay{ position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; cursor:pointer; background-size:cover; background-position:center; }
+.teaser-card.is-playing .teaser-poster-overlay{ display:none; }
+.teaser-play-btn{ width:64px; height:64px; border-radius:50%; border:3px solid var(--ink); background:var(--gold); display:flex; align-items:center; justify-content:center; cursor:pointer; margin-bottom:18px; box-shadow:4px 4px 0 var(--ink); transition:transform .12s,box-shadow .12s; padding:0; }
+.teaser-play-btn:hover{ transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink); }
+.teaser-play-triangle{ width:0; height:0; margin-left:4px; border-top:11px solid transparent; border-bottom:11px solid transparent; border-left:18px solid var(--ink); }
+.teaser-card-title{ font-family:var(--comic); letter-spacing:.05em; font-size:clamp(1.7rem,4.2vw,3rem); line-height:1; color:#fff2b2; text-shadow:3px 3px 0 var(--ink); margin-bottom:8px; }
+.teaser-card-sub{ font-size:clamp(.9rem,1.8vw,1.05rem); font-weight:500; color:rgba(255,255,255,.92); margin:0; max-width:none; }
+.film-hero-meta{ margin-top:28px; text-align:center; }
+.film-hero-heading{ font-family:var(--comic); font-weight:400; letter-spacing:.04em; line-height:1; font-size:clamp(2.6rem,6vw,4rem); color:var(--ink); text-shadow:3px 3px 0 var(--gold); margin:0 0 10px; }
+.film-hero-heading .accent-orange{ color:var(--sun); }
+.film-hero-sub{ font-size:1.1rem; font-weight:500; color:var(--muted); max-width:640px; margin:0 auto 20px; }
+
+.premise-section{ padding:40px 0; border-bottom:3px dashed var(--ink); }
+.premise-grid{ display:grid; grid-template-columns:220px minmax(0,1fr); gap:32px; align-items:start; }
+.premise-label{ font-size:clamp(1.8rem,3vw,2.4rem); margin:0; }
+.premise-copy p{ font-size:1.05rem; }
+.premise-copy p:last-child{ margin-bottom:0; }
+
+.releases-section{ padding:40px 0 12px; }
+.releases-heading{ font-size:clamp(1.9rem,3.4vw,2.6rem); margin-bottom:24px; }
+.releases-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px; }
+.comic-release-card{ display:flex; flex-direction:column; min-width:0; text-decoration:none; color:var(--ink); background:var(--paper); border:3px solid var(--ink); border-radius:var(--radius); overflow:hidden; box-shadow:6px 6px 0 var(--ink); transition:transform .2s,box-shadow .2s; }
+.comic-release-card:hover{ transform:translate(-3px,-3px); box-shadow:10px 10px 0 var(--sun); }
+.comic-cover-box{ width:100%; aspect-ratio:3/4; background:#efe7d6; overflow:hidden; border-bottom:3px solid var(--ink); }
+.comic-cover-box.is-wide{ aspect-ratio:16/9; }
+.comic-cover-box img,.comic-cover-box video{ width:100%; height:100%; object-fit:cover; display:block; }
+.comic-card-body{ padding:16px 18px 20px; }
+.comic-card-label{ font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:#c2305f; margin-bottom:6px; }
+.comic-release-title{ font-size:1.2rem; line-height:1.25; margin:0 0 6px; }
+.comic-release-desc{ font-size:.92rem; line-height:1.45; margin:0; }
+.empty-note{ color:var(--muted); }
+@media (max-width:1024px){ .releases-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:720px){
+  .premise-grid{ grid-template-columns:1fr; gap:12px; }
+  .releases-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- comic + short video detail pages ---------- */
+section.detail-main{ padding:28px 0 64px; }
+.detail-label{ display:inline-block; font-family:var(--comic); letter-spacing:.1em; text-transform:uppercase; font-size:1rem; background:var(--gold); border:3px solid var(--ink); border-radius:999px; padding:4px 14px 2px; box-shadow:2px 2px 0 var(--ink); margin-bottom:14px; }
+.detail-lede{ font-weight:700; font-size:1.2rem; color:var(--ink); max-width:70ch; }
+.detail-images{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,360px)); gap:24px; margin:20px 0; }
+.detail-images img{ width:100%; height:auto; border:3px solid var(--ink); border-radius:var(--radius); box-shadow:6px 6px 0 var(--ink); }
+.comic-pages{ margin-top:28px; display:grid; gap:28px; max-width:900px; }
+.comic-page-fig{ margin:0; background:#fff; border:3px solid var(--ink); border-radius:var(--radius); box-shadow:7px 7px 0 var(--ink); overflow:hidden; }
+.comic-page-fig img{ width:100%; height:auto; display:block; }
+.comic-page-fig figcaption{ padding:10px 16px; font-weight:800; border-top:3px solid var(--ink); }
+.detail-story{ margin-top:28px; max-width:70ch; line-height:1.8; color:#2f2656; font-size:1.1rem; }
+.video-frame{ max-width:900px; margin:22px 0 0; aspect-ratio:16/9; background:#000; border:var(--line) solid var(--ink); border-radius:var(--radius); box-shadow:9px 9px 0 var(--sun); overflow:hidden; }
+.video-frame video{ width:100%; height:100%; object-fit:contain; display:block; }
+.video-frame-link{ width:100%; height:100%; display:flex; align-items:center; justify-content:center; text-align:center; }
+.video-frame-link p{ color:#fff; margin:0; }
+
+
+/* STORY PAGE: make the picture card no taller than chapters 1-2, so there is no gap */
+.story-page .aside-timeline{ display:none; }
+.story-page .aside-card{ padding:0px; }
+.story-page .aside-artwork-img{ height:360px; margin:0px 0; }
+.story-page .aside-caption{ margin-bottom:0; }
+.story-page .article-layout{ row-gap:22px; }
+
+/* VISION + AWARDS: section 1 beside the picture, the remaining sections full width underneath */
+.vision-page .article-layout,
+.awards-page .article-layout{ display:grid; grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr); gap:26px 40px; align-items:start; }
+.vision-page .article-chapters,
+.awards-page .article-chapters{ display:contents; }
+.vision-page .chapter-block,
+.awards-page .chapter-block{ grid-column:1; }
+.vision-page .chapter-block:nth-child(n+2),
+.awards-page .chapter-block:nth-child(n+2){ grid-column:1 / -1; }
+.vision-page .chapter-block p,
+.awards-page .chapter-block p{ max-width:none !important; }
+.vision-page .article-aside,
+.awards-page .article-aside{ grid-column:2; grid-row:1; position:static; }
+
+/* compact picture card so there is no gap under section 1 */
+.vision-page .aside-card,
+.awards-page .aside-card{ padding:0px; }
+.vision-page .aside-artwork-img,
+.awards-page .aside-artwork-img{ height:360px; margin:0px 0; }
+.vision-page .aside-artwork-placeholder,
+.awards-page .aside-artwork-placeholder{ min-height:130px; margin:0px 0; }
+.vision-page .aside-caption,
+.awards-page .aside-caption{ margin-bottom:0; }
+
+@media (max-width:860px){
+  .vision-page .article-layout,
+  .awards-page .article-layout{ grid-template-columns:1fr; }
+  .vision-page .chapter-block,
+  .awards-page .chapter-block,
+  .vision-page .article-aside,
+  .awards-page .article-aside{ grid-column:1; grid-row:auto; }
+}
+
+.article-main .pill{ margin-bottom:20px; }
+
+.back-btn{
+  margin-bottom:20px;
+  font-size:1.2rem;
+  padding:10px 26px 7px;
+}
+
+.teaser-card,
+.teaser-card:hover,
+.teaser-card:focus-within {
+  box-shadow: 9px 9px 0 var(--ink) !important;
+}

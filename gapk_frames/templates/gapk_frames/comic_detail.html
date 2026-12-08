@@ -1,0 +1,40 @@
+{% extends "gapk_frames/base.html" %}
+{% load static %}
+
+{% block title %}{{ comic.title }} | GAPK Frames{% endblock %}
+{% block meta_desc %}{{ comic.description|default:"Read this GAPK Frames comic." }}{% endblock %}
+{% block bodyclass %}film-page detail-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="detail-main">
+  <div class="container">
+    <a href="{% url 'film' %}" class="pill solid back-btn">&larr; Back to Film</a>
+    <div class="detail-label">{{ comic.category_label|default:"GAPK" }}</div>
+    <h1 class="article-title">{{ comic.title }}</h1>
+    {% if comic.description %}<p class="detail-lede">{{ comic.description }}</p>{% endif %}
+
+    {% if comic.image or comic.character_image %}
+    <div class="detail-images">
+      {% if comic.image %}<img src="{{ comic.image.url }}" alt="{{ comic.title }} cover">{% endif %}
+      {% if comic.character_image %}<img src="{{ comic.character_image.url }}" alt="{{ comic.title }} character">{% endif %}
+    </div>
+    {% endif %}
+
+    {% if comic.pages.all %}
+    <div class="comic-pages">
+      {% for page in comic.pages.all %}
+        <figure class="comic-page-fig">
+          <img src="{{ page.page_image.url }}" alt="{{ comic.title }} - Page {{ page.page_number }}">
+          <figcaption>Page {{ page.page_number }}{% if page.caption %} — {{ page.caption }}{% endif %}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if comic.full_story %}
+      <div class="detail-story">{{ comic.full_story|linebreaksbr }}</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

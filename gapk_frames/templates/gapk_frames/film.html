@@ -1,178 +1,152 @@
+{% extends "gapk_frames/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Film | GAPK FRAMES</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'style.css' %}">
-</head>
-<body class="film-page">
 
-  <!-- NAVBAR -->
-  <header class="navbar">
-    <nav class="container nav-inner">
-      <a href="{% url 'home' %}" class="logo">
-        <span class="logo-badge" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
-            <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
-            <path d="M20 16v2a2 2 0 0 1-2 2h-2"/>
-            <path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
-            <polygon points="10 9 15 12 10 15 10 9" fill="#ffffff" stroke="none"/>
-          </svg>
-        </span>
-        <span class="logo-text">
-          <span class="logo-main"><span class="logo-ga">GA</span><span class="logo-pk">PK</span></span>
-          <span class="logo-sub">Frames</span>
-        </span>
-      </a>
+{% block title %}Film | GAPK Frames{% endblock %}
+{% block meta_desc %}GAPK Frames Film: from comic page to screen, with new comics and short videos.{% endblock %}
+{% block bodyclass %}film-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/pages.css' %}">
+<style>
+  .film-page .film-hero .teaser-card{
+    width:100%;
+    max-width:100%;
+    aspect-ratio:21/9;
+    border:3px solid var(--ink);
+    border-radius:16px;
+    box-shadow:7px 7px 0 var(--ink),12px 12px 0 var(--pink);
+  }
 
-      <ul class="nav-links">
-        <li><a href="{% url 'home' %}">HOME</a></li>
-        <li><a href="{% url 'about' %}">ABOUT</a></li>
-        <li><a href="{% url 'film' %}" class="active">FILM</a></li>
-        <li><a href="{% url 'story' %}">ARTICLES</a></li>
-        <li><a href="{% url 'about' %}#contact">STORE</a></li>
-        <li><a href="{% url 'about' %}#contact">CONTACT</a></li>
-      </ul>
+  .film-page .teaser-poster-overlay{ background-position:center top; }
+</style>
+{% endblock %}
 
-      <div class="nav-actions">
-        <a href="#Cart" class="nav-pill nav-cart">
-          <span aria-hidden="true">&#128722;</span> CART
-        </a>
-        <a href="#Producer Portal" class="nav-pill nav-portal">
-          <span aria-hidden="true">&#128274;</span> PRODUCER PORTAL
-        </a>
-      </div>
-    </nav>
-  </header>
+{% block content %}
+<section class="film-main">
+  <div class="container">
 
-  <main>
     <!-- HERO -->
-    <section class="hero halftone-indigo">
-      <div class="container hero-box comic-card">
-        <span class="sticker-label sticker-teal">SCREEN &amp; MOTION</span>
-        <h1>GAPK Frames Film</h1>
-        <p class="hero-subtitle">Adapting original comic panels into live-action storytelling and proof-of-concept cinema.</p>
-        <p class="handwritten-note">From ink on the page to frames on the screen!</p>
-        <div class="filmstrip" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </div>
-      </div>
-    </section>
+    <div class="film-hero">
+      <div class="teaser-card" id="teaser">
+        <video id="teaserVideoPlayer" class="teaser-video-player"
+               {% if film_page and film_page.teaser_poster %}poster="{{ film_page.teaser_poster.url }}"{% endif %}
+               controls playsinline preload="metadata">
+          {% if film_page and film_page.teaser_video %}
+            <source src="{{ film_page.teaser_video.url }}" type="video/mp4">
+          {% else %}
+            <source src="{% static 'videos/teaser.mp4' %}" type="video/mp4">
+          {% endif %}
+        </video>
 
-    <!-- FEATURED FILM / PROOF OF CONCEPT -->
-    <section class="story" id="featured-film">
-      <div class="container">
-        <div class="comic-card">
-          <span class="sticker-label">FEATURED PROJECT</span>
-          <h2>Live-Action Proof of Concept</h2>
-          <p>Our screen division translates the characters, tone, and world-building of GAPK Comics into live-action short film concepts. Each project is designed to showcase how our comic stories work in motion while serving as a creative foundation for larger screen productions.</p>
-          <p class="handwritten-note">Four creators taking original comic worlds into live action.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE TO SCREEN APPROACH -->
-    <section class="values halftone-bg-pink" id="process">
-      <div class="container">
-        <div class="comic-card">
-          <span class="sticker-label sticker-pink">HOW WE ADAPT</span>
-          <h2>From Comic Panel to Screen</h2>
-          <p>Because our comics are built with strong visual pacing, expressive character moments, and clear narrative stakes, transitioning into film feels like a natural next frame rather than a separate world:</p>
-          <ul class="project-list">
-            <li><strong>Storyboards &amp; Framing:</strong> Comic panels guide camera blocking, shot composition, and visual rhythm.</li>
-            <li><strong>Character &amp; World Bible:</strong> Established backstories, visual motifs, and tone keep the screen adaptation faithful.</li>
-            <li><strong>Producer Ready:</strong> Concept treatments, visual references, and pitch materials support future collaborations.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="site-footer">
-    <div class="footer-watermark" aria-hidden="true">GAPK FRAMES</div>
-
-    <div class="container footer-content">
-      <!-- Top row: Logo + Social Icons -->
-      <div class="footer-top">
-        <a href="{% url 'home' %}" class="logo">
-          <span class="logo-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 8V6a2 2 0 0 1 2-2h2"/>
-              <path d="M16 4h2a2 2 0 0 1 2 2v2"/>
-              <path d="M20 16v2a2 2 0 0 1-2 2h-2"/>
-              <path d="M8 20H6a2 2 0 0 1-2-2v-2"/>
-              <polygon points="10 9 15 12 10 15 10 9" fill="#ffffff" stroke="none"/>
-            </svg>
-          </span>
-          <span class="logo-text">
-            <span class="logo-main"><span class="logo-ga">GA</span><span class="logo-pk">PK</span></span>
-            <span class="logo-sub">Frames</span>
-          </span>
-        </a>
-
-        <div class="footer-socials" aria-label="Social media links">
-          <a href="#youtube" class="social-circle" aria-label="YouTube">&#9654;</a>
-          <a href="#instagram" class="social-circle" aria-label="Instagram">&#9678;</a>
-          <a href="#facebook" class="social-circle" aria-label="Facebook">f</a>
-          <a href="#x" class="social-circle" aria-label="X">&#120143;</a>
+        <div class="teaser-poster-overlay" id="teaserPosterOverlay"
+             {% if film_page and film_page.teaser_poster %}style="background-image: linear-gradient(rgba(12,18,41,.35), rgba(12,18,41,.55)), url('{{ film_page.teaser_poster.url }}');"{% endif %}>
+          <button type="button" class="teaser-play-btn" id="teaserPlayBtn" aria-label="Play teaser video">
+            <span class="teaser-play-triangle" aria-hidden="true"></span>
+          </button>
+          <div class="teaser-card-title">{{ film_page.teaser_title|default:"THE LOST SUPERHERO WILL SAVE THE CITY" }}</div>
+          <p class="teaser-card-sub">{{ film_page.teaser_subtitle|default:"Teaser trailer coming soon" }}</p>
         </div>
       </div>
 
-      <hr class="footer-divider">
-
-      <!-- 4 Columns -->
-      <div class="footer-grid">
-        <div class="footer-col">
-          <h3 class="footer-heading">ABOUT</h3>
-          <p class="footer-about-text">A creative platform for comics, films, visual art and storytelling &mdash; made by the four members of the GAPK group.</p>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">EXPLORE</h3>
-          <ul class="footer-links">
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About</a></li>
-            <li><a href="{% url 'film' %}">Film</a></li>
-            <li><a href="{% url 'story' %}">Articles</a></li>
-            <li><a href="{% url 'about' %}#contact">Store</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">FOR PRODUCERS</h3>
-          <ul class="footer-links">
-            <li><a href="#Producer Portal">Producer Portal</a></li>
-            <li><a href="#Producer Portal">Request access</a></li>
-            <li><a href="#Producer Portal">Producer login</a></li>
-            <li><a href="{% url 'about' %}#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h3 class="footer-heading">CONTACT</h3>
-          <ul class="footer-contact-list">
-            <li><span aria-hidden="true">&#9993;</span> comics@gapk.com.au</li>
-            <li><span aria-hidden="true">&#128205;</span> Sydney, Australia</li>
-          </ul>
-        </div>
-      </div>
-
-      <hr class="footer-divider">
-
-      <!-- Bottom Bar -->
-      <div class="footer-bottom">
-        <p class="footer-copy">&copy; 2026 GAPK Frames. All Frames Reserved.</p>
-        <p class="footer-credit">Made by G &middot; A &middot; P &middot; K</p>
+      <div class="film-hero-meta">
+        <h1 class="film-hero-heading"><span class="accent-orange">{{ film_page.hero_heading_prefix|default:"GAPK" }}</span> {{ film_page.hero_heading_rest|default:"Frames" }}</h1>
+        <p class="film-hero-sub">{{ film_page.hero_subtitle|default:"From Comic Page to Screen — A Live-Action Proof of Concept Short Film" }}</p>
+        {% if film_page and film_page.explore_button_url %}
+          <a href="{{ film_page.explore_button_url }}" target="_blank" rel="noopener noreferrer" class="pill solid">{{ film_page.explore_button_text|default:"Explore the Film" }}</a>
+        {% endif %}
       </div>
     </div>
-  </footer>
 
-</body>
-</html>
+    <!-- PREMISE -->
+    <div class="premise-section" id="premise">
+      <div class="premise-grid">
+        <h2 class="premise-label">{{ film_page.premise_heading|default:"The Premise" }}</h2>
+        <div class="premise-copy">
+          <p>{{ film_page.premise_paragraph_1|default:"GAPK Frames Film adapts original comic concepts into live-action storytelling and proof-of-concept cinema. Developed to bridge comic panel pacing with screen direction, visual motifs, and character-driven drama, each concept shows how our stories translate into motion." }}</p>
+          {% if film_page and film_page.premise_paragraph_2 %}
+            <p>{{ film_page.premise_paragraph_2 }}</p>
+          {% elif not film_page %}
+            <p>Built for audiences and creative collaborators, this screen vision highlights how our original comic worlds scale from sequential art into short-form film and episodic storytelling.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- NEW RELEASE COMICS -->
+    <div class="releases-section" id="new-releases">
+      <h2 class="releases-heading">New Release Comics</h2>
+      {% if comic_items %}
+        <div class="releases-grid">
+          {% for item in comic_items %}
+            <a href="{% if item.slug %}{% url 'comic_detail' item.slug %}{% else %}#{% endif %}" class="comic-release-card">
+              <div class="comic-cover-box">
+                {% if item.image %}
+                  <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                {% else %}
+                  <img src="{% static 'images/Image.jpeg' %}" alt="{{ item.title }}">
+                {% endif %}
+              </div>
+              <div class="comic-card-body">
+                <div class="comic-card-label">{{ item.category_label|default:"GAPK" }}</div>
+                <h3 class="comic-release-title">{{ item.title }}</h3>
+                {% if item.description %}<p class="comic-release-desc">{{ item.description }}</p>{% endif %}
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-note">No published comics yet. Add comics in Django Admin to display them here.</p>
+      {% endif %}
+    </div>
+
+    <!-- NEW RELEASE SHORT VIDEO -->
+    <div class="releases-section" id="new-release-videos">
+      <h2 class="releases-heading">New Release Short Video</h2>
+      {% if short_videos %}
+        <div class="releases-grid">
+          {% for vid in short_videos %}
+            <a href="{% if vid.slug %}{% url 'short_video_detail' vid.slug %}{% else %}#{% endif %}" class="comic-release-card">
+              <div class="comic-cover-box is-wide">
+                {% if vid.poster_image %}
+                  <img src="{{ vid.poster_image.url }}" alt="{{ vid.title }}">
+                {% elif vid.video_file %}
+                  <video muted playsinline preload="metadata"><source src="{{ vid.video_file.url }}" type="video/mp4"></video>
+                {% else %}
+                  <img src="{% static 'images/Image.jpeg' %}" alt="{{ vid.title }}">
+                {% endif %}
+              </div>
+              <div class="comic-card-body">
+                <div class="comic-card-label">{{ vid.category_label|default:"SHORT FILM" }}</div>
+                <h3 class="comic-release-title">{{ vid.title }}</h3>
+                {% if vid.description %}<p class="comic-release-desc">{{ vid.description }}</p>{% endif %}
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="empty-note">No short videos published yet. Add one in Django Admin under Short videos.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var card = document.getElementById('teaser');
+  var overlay = document.getElementById('teaserPosterOverlay');
+  var playBtn = document.getElementById('teaserPlayBtn');
+  var video = document.getElementById('teaserVideoPlayer');
+  if (!card || !overlay || !video) return;
+  function startTeaser() {
+    card.classList.add('is-playing');
+    video.play().catch(function () {});
+  }
+  overlay.addEventListener('click', startTeaser);
+  if (playBtn) {
+    playBtn.addEventListener('click', function (e) { e.stopPropagation(); startTeaser(); });
+  }
+})();
+</script>
+{% endblock %}

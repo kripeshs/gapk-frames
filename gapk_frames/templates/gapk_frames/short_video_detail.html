@@ -1,0 +1,34 @@
+{% extends "gapk_frames/base.html" %}
+{% load static %}
+
+{% block title %}{{ video.title }} | GAPK Frames{% endblock %}
+{% block meta_desc %}{{ video.description|default:"Watch this GAPK Frames short video." }}{% endblock %}
+{% block bodyclass %}film-page detail-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/pages.css' %}">{% endblock %}
+
+{% block content %}
+<section class="detail-main">
+  <div class="container">
+  <a href="{% url 'film' %}" class="pill solid back-btn">&larr; Back to Film</a>
+    <div class="detail-label">{{ video.category_label|default:"SHORT FILM" }}</div>
+    <h1 class="article-title">{{ video.title }}</h1>
+    {% if video.description %}<p class="detail-lede">{{ video.description }}</p>{% endif %}
+
+    <div class="video-frame">
+      {% if video.video_file %}
+        <video controls playsinline preload="metadata" {% if video.poster_image %}poster="{{ video.poster_image.url }}"{% endif %}>
+          <source src="{{ video.video_file.url }}">
+        </video>
+      {% elif video.video_url %}
+        <div class="video-frame-link"><a href="{{ video.video_url }}" target="_blank" rel="noopener noreferrer" class="pill solid">Watch Video</a></div>
+      {% else %}
+        <div class="video-frame-link"><p>This video has not been uploaded yet.</p></div>
+      {% endif %}
+    </div>
+
+    {% if video.synopsis %}
+      <div class="detail-story">{{ video.synopsis|linebreaksbr }}</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
